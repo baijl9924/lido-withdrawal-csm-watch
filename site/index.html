@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Lido Withdrawal Queue &amp; CSM Watch</title>
+  <meta name="description" content="Dual-RPC Ethereum Mainnet monitor for Lido WithdrawalQueueERC721, Turbo/Bunker mode, stETH instant buffer coverage, and Community Staking Modules (0x01 and 0x02).">
+  <style>
+    :root {
+      --bg-light: #f6f8fb;
+      --bg-dark: #0d121a;
+      --surface-light: #ffffff;
+      --surface-dark: #151c28;
+      --surface-alt-light: #eef2f7;
+      --surface-alt-dark: #1d2635;
+      --text-light: #132033;
+      --text-dark: #eef3fa;
+      --muted-light: #4a5a70;
+      --muted-dark: #a4b3c8;
+      --border-light: #7c8ca3;
+      --border-dark: #55667e;
+      --border-soft-light: #cfd8e3;
+      --border-soft-dark: #2c384b;
+      --accent-light: #0058c7;
+      --accent-dark: #6cb0ff;
+      --ok-bg-light: #e7f6ec;
+      --ok-bg-dark: #11301e;
+      --ok-fg-light: #0b5d2b;
+      --ok-fg-dark: #7de5a4;
+      --warn-bg-light: #fff4df;
+      --warn-bg-dark: #38280b;
+      --warn-fg-light: #7a4b00;
+      --warn-fg-dark: #ffd07a;
+      --bad-bg-light: #fdecec;
+      --bad-bg-dark: #3a1518;
+      --bad-fg-light: #8e1b1b;
+      --bad-fg-dark: #ff9e9e;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --border-soft: var(--border-soft-light);
+      --accent: var(--accent-light);
+      --ok-bg: var(--ok-bg-light);
+      --ok-fg: var(--ok-fg-light);
+      --warn-bg: var(--warn-bg-light);
+      --warn-fg: var(--warn-fg-light);
+      --bad-bg: var(--bad-bg-light);
+      --bad-fg: var(--bad-fg-light);
+
+      @media (prefers-color-scheme: dark) {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --border-soft: var(--border-soft-dark);
+        --accent: var(--accent-dark);
+        --ok-bg: var(--ok-bg-dark);
+        --ok-fg: var(--ok-fg-dark);
+        --warn-bg: var(--warn-bg-dark);
+        --warn-fg: var(--warn-fg-dark);
+        --bad-bg: var(--bad-bg-dark);
+        --bad-fg: var(--bad-fg-dark);
+      }
+
+      @supports (color: light-dark(white, black)) {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-soft: light-dark(var(--border-soft-light), var(--border-soft-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
+        --ok-fg: light-dark(var(--ok-fg-light), var(--ok-fg-dark));
+        --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+        --warn-fg: light-dark(var(--warn-fg-light), var(--warn-fg-dark));
+        --bad-bg: light-dark(var(--bad-bg-light), var(--bad-bg-dark));
+        --bad-fg: light-dark(var(--bad-fg-light), var(--bad-fg-dark));
+      }
+
+      color-scheme: light dark;
+      accent-color: var(--accent);
+      scrollbar-color: var(--border) var(--surface-alt);
+    }
+
+    @media (forced-colors: active) {
+      :root {
+        --bg: Canvas;
+        --surface: Canvas;
+        --surface-alt: Canvas;
+        --text: CanvasText;
+        --muted: CanvasText;
+        --border: ButtonText;
+        --border-soft: ButtonText;
+        --accent: LinkText;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+      min-block-size: 100dvh;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.18em;
+    }
+
+    a:focus-visible, button:focus-visible, .table-wrapper:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    code, pre, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-block-start: -100px;
+      inset-inline-start: 1rem;
+      background: var(--accent);
+      color: var(--surface);
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.375rem;
+      z-index: 20;
+    }
+
+    .skip-link:focus {
+      inset-block-start: 1rem;
+    }
+
+    .container {
+      max-inline-size: 74rem;
+      margin-inline: auto;
+      padding-inline: 1rem;
+      padding-block: 1.5rem 3rem;
+    }
+
+    header.site-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-block-end: 1.25rem;
+      border-block-end: 1px solid var(--border-soft);
+      margin-block-end: 1.5rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .brand p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      max-inline-size: 46rem;
+      font-size: 0.95rem;
+    }
+
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .pill-link, button.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.45rem;
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .pill-link:hover, button.btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .status-banner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      background: var(--surface);
+      margin-block-end: 1.25rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .badge.ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .badge.bad { background: var(--bad-bg); color: var(--bad-fg); }
+
+    .as-of-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+    }
+
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-block-end: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 0.65rem;
+      padding: 1.05rem 1.15rem;
+      min-inline-size: 0;
+    }
+
+    .card h2 {
+      margin: 0 0 0.6rem;
+      font-size: 0.95rem;
+      font-weight: 650;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin: 0 0 0.35rem;
+      overflow-wrap: anywhere;
+    }
+
+    .kpi-sub {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    section.panel {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 0.65rem;
+      padding: 1.15rem 1.2rem;
+      margin-block-end: 1.25rem;
+    }
+
+    section.panel > h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.12rem;
+      line-height: 1.3;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .subcard {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 0.5rem;
+      padding: 0.9rem 1rem;
+      min-inline-size: 0;
+    }
+
+    .subcard h3 {
+      margin: 0 0 0.55rem;
+      font-size: 0.98rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    dl.kv {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.32rem 0.75rem;
+      margin: 0;
+      font-size: 0.88rem;
+    }
+
+    dl.kv dt {
+      color: var(--muted);
+    }
+
+    dl.kv dd {
+      margin: 0;
+      font-weight: 550;
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .flags-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .flag-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 0.5rem;
+      padding: 0.65rem 0.75rem;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .flag-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .flag-state {
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    .flag-state.ok { color: var(--ok-fg); }
+    .flag-state.bad { color: var(--bad-fg); }
+
+    .chart-box {
+      inline-size: 100%;
+      overflow-x: auto;
+    }
+
+    .chart-svg {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      max-block-size: 220px;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(460px, 75dvh);
+      border: 1px solid var(--border-soft);
+      border-radius: 0.5rem;
+      container-type: inline-size;
+      scrollbar-gutter: stable;
+    }
+
+    table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    caption {
+      text-align: start;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border-block-end: 1px solid var(--border-soft);
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface-alt);
+    }
+
+    th, td {
+      padding: 0.55rem 0.7rem;
+      border-block-end: 1px solid var(--border-soft);
+      text-align: start;
+      white-space: nowrap;
+    }
+
+    td.num, th.num {
+      text-align: end;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface);
+      z-index: 1;
+      font-weight: 600;
+    }
+
+    @container (width < 680px) {
+      .table-wrapper table.responsive,
+      .table-wrapper table.responsive thead,
+      .table-wrapper table.responsive tbody,
+      .table-wrapper table.responsive tr,
+      .table-wrapper table.responsive th,
+      .table-wrapper table.responsive td {
+        display: block;
+      }
+
+      .table-wrapper table.responsive thead {
+        display: none;
+      }
+
+      .table-wrapper table.responsive tr {
+        margin-block-end: 0.75rem;
+        border: 1px solid var(--border-soft);
+        border-radius: 0.4rem;
+        padding: 0.35rem 0.5rem;
+      }
+
+      .table-wrapper table.responsive tbody th {
+        position: static;
+        background: transparent;
+        border-block-end: 1px solid var(--border-soft);
+      }
+
+      .table-wrapper table.responsive td {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border-block-end: none;
+        padding-block: 0.25rem;
+        white-space: normal;
+        text-align: end;
+      }
+
+      .table-wrapper table.responsive td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-weight: 500;
+        text-align: start;
+      }
+    }
+
+    .callout {
+      padding: 0.85rem 1rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--warn-bg);
+      color: var(--warn-fg);
+      margin-block-end: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .callout.bad {
+      background: var(--bad-bg);
+      color: var(--bad-fg);
+    }
+
+    pre.code-block {
+      margin: 0.65rem 0 0;
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.45rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      overflow-x: auto;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    ul.clean {
+      margin: 0.4rem 0 0;
+      padding-inline-start: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    ul.clean li + li {
+      margin-block-start: 0.35rem;
+    }
+
+    footer {
+      margin-block-start: 2rem;
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--border-soft);
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+
+    .hidden { display: none; }
+    .addr { font-size: 0.8rem; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="container">
+    <header class="site-header">
+      <div class="brand">
+        <h1>Lido Withdrawal Queue &amp; CSM Watch</h1>
+        <p>Hourly dual-RPC Ethereum Mainnet monitor tracking WithdrawalQueueERC721, Turbo/Bunker mode, stETH instant ETH buffer coverage, and Community Staking Modules (0x01 and 0x02). Exact integer Wei strings in JSON/CSV; zero silent RPC tie-breaking.</p>
+      </div>
+      <nav class="header-links" aria-label="Downloads and repository">
+        <a class="pill-link" href="feed.json">feed.json</a>
+        <a class="pill-link" href="readings.json">readings.json</a>
+        <a class="pill-link" href="readings.csv">readings.csv</a>
+        <a class="pill-link" href="https://github.com/baijl9924/lido-withdrawal-csm-watch" rel="noopener noreferrer">GitHub Source</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <div id="load-error" class="callout bad hidden" role="alert"></div>
+      <div id="divergence-banner" class="callout bad hidden" role="alert"></div>
+
+      <section class="status-banner" aria-label="Current reading status">
+        <div class="badges">
+          <span id="alert-badge" class="badge warn">Loading...</span>
+          <span id="rpc-badge" class="badge warn">RPC check pending</span>
+        </div>
+        <div class="as-of-meta">
+          <span>As of: <strong id="as-of-utc" class="mono">-</strong></span>
+          <span>Block: <a id="block-link" class="mono" href="https://etherscan.io" rel="noopener noreferrer">-</a></span>
+          <span>Head delta: <strong id="head-delta" class="mono">-</strong></span>
+          <span>Readings: <strong id="history-count" class="mono">-</strong></span>
+        </div>
+      </section>
+
+      <section class="grid-kpi" aria-label="Key metrics">
+        <article class="card">
+          <h2>Unfinalized Queue</h2>
+          <p id="kpi-unfinalized" class="kpi-value">-</p>
+          <p id="kpi-unfinalized-sub" class="kpi-sub">Loading...</p>
+        </article>
+        <article class="card">
+          <h2>Instant ETH Buffer</h2>
+          <p id="kpi-instant" class="kpi-value">-</p>
+          <p id="kpi-instant-sub" class="kpi-sub">stETH buffer + WithdrawalVault + ELRewardsVault</p>
+        </article>
+        <article class="card">
+          <h2>Instant Coverage Ratio</h2>
+          <p id="kpi-coverage" class="kpi-value">-</p>
+          <p id="kpi-coverage-sub" class="kpi-sub">Shortfall satisfied via CL validator exits</p>
+        </article>
+        <article class="card">
+          <h2>Total Pooled Ether</h2>
+          <p id="kpi-pooled" class="kpi-value">-</p>
+          <p id="kpi-pooled-sub" class="kpi-sub">Loading...</p>
+        </article>
+      </section>
+
+      <section class="panel" aria-labelledby="flags-heading">
+        <h2 id="flags-heading">Exit &amp; Protocol Safety Flags</h2>
+        <div id="flags-grid" class="flags-grid"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="buffer-heading">
+        <h2 id="buffer-heading">Buffer vs Withdrawal Queue Breakdown</h2>
+        <div class="two-col">
+          <div class="subcard">
+            <h3>Execution-Layer Instant Liquidity</h3>
+            <dl id="dl-liquidity" class="kv"></dl>
+          </div>
+          <div class="subcard">
+            <h3>WithdrawalQueueERC721 State</h3>
+            <dl id="dl-queue" class="kv"></dl>
+          </div>
+        </div>
+        <p class="kpi-sub" style="margin-block-start: 0.75rem;">Caveat: low instant coverage measures execution-layer buffer liquidity against queued stETH, not insolvency. Requests above the instant buffer are fulfilled by exiting consensus-layer validators over days.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="csm-heading">
+        <h2 id="csm-heading">Community Staking Modules (CSM 0x01 &amp; 0x02)</h2>
+        <div class="two-col">
+          <div class="subcard">
+            <h3><span>CSM 0x01</span><span id="csm1-badge" class="badge ok">-</span></h3>
+            <dl id="dl-csm1" class="kv"></dl>
+          </div>
+          <div class="subcard">
+            <h3><span>CSM 0x02</span><span id="csm2-badge" class="badge ok">-</span></h3>
+            <dl id="dl-csm2" class="kv"></dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="rpc-heading">
+        <h2 id="rpc-heading">Dual-RPC Cross-Check</h2>
+        <div class="two-col">
+          <div class="subcard">
+            <h3><span id="rpc-a-title">RPC A</span><span id="rpc-a-badge" class="badge ok">-</span></h3>
+            <dl id="dl-rpc-a" class="kv"></dl>
+          </div>
+          <div class="subcard">
+            <h3><span id="rpc-b-title">RPC B</span><span id="rpc-b-badge" class="badge ok">-</span></h3>
+            <dl id="dl-rpc-b" class="kv"></dl>
+          </div>
+        </div>
+        <div id="divergent-fields-wrap" class="hidden" style="margin-block-start: 0.9rem;">
+          <h3 style="font-size: 0.95rem; margin: 0 0 0.5rem;">Divergent Fields</h3>
+          <div tabindex="0" role="region" aria-label="Divergent RPC fields" class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th class="num">RPC A</th>
+                  <th class="num">RPC B</th>
+                  <th class="num">Delta (A - B)</th>
+                </tr>
+              </thead>
+              <tbody id="divergent-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="chart-heading">
+        <h2 id="chart-heading">Unfinalized Queue &amp; Instant Buffer History</h2>
+        <div class="chart-box" id="chart-box">
+          <p class="kpi-sub">Loading history chart...</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="history-caption">
+        <h2 id="history-heading">Recent Readings</h2>
+        <div tabindex="0" role="region" aria-labelledby="history-caption" class="table-wrapper">
+          <table class="responsive">
+            <caption id="history-caption">Chronological hourly Ethereum Mainnet readings (newest shown first; full archive in readings.csv and readings.json)</caption>
+            <thead>
+              <tr>
+                <th>Block</th>
+                <th>As Of (UTC)</th>
+                <th>RPC Check</th>
+                <th>Alert</th>
+                <th class="num">Unfinalized stETH</th>
+                <th class="num">Instant ETH</th>
+                <th class="num">Coverage</th>
+                <th class="num">Queue Reqs</th>
+                <th class="num">CSM 0x01 Active</th>
+                <th class="num">CSM 0x02 Active</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="contracts-heading">
+        <h2 id="contracts-heading">Monitored Mainnet Contracts &amp; Reproduction</h2>
+        <div tabindex="0" role="region" aria-label="Monitored Ethereum Mainnet contracts" class="table-wrapper" style="margin-block-end: 0.9rem;">
+          <table class="responsive">
+            <thead>
+              <tr>
+                <th>Contract</th>
+                <th>Mainnet Address</th>
+                <th>Reference</th>
+              </tr>
+            </thead>
+            <tbody id="contracts-tbody"></tbody>
+          </table>
+        </div>
+        <p class="kpi-sub">Reproduce the latest reading locally with Python 3.10+ (zero third-party dependencies):</p>
+        <pre class="code-block"><code>python3 -m lido_monitor.collector --dry-run --block <span id="repro-block">latest</span></code></pre>
+        <ul id="caveats-list" class="clean"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>Code: MIT License. Dataset (<code>feed.json</code>, <code>readings.json</code>, <code>readings.csv</code>): CC0 1.0 Public Domain.</span>
+      <span id="footer-meta">Schema v1.0.0</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function el(tag, attrs, text) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) {
+            if (v !== null && v !== undefined) node.setAttribute(k, String(v));
+          }
+        }
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function clear(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function fmtEthShort(valStr, digits) {
+        if (valStr === null || valStr === undefined) return "null";
+        const num = Number(valStr);
+        if (!Number.isFinite(num)) return String(valStr);
+        return num.toLocaleString("en-US", {
+          minimumFractionDigits: digits,
+          maximumFractionDigits: digits,
+        }) + " ETH";
+      }
+
+      function fmtInt(n) {
+        if (n === null || n === undefined) return "null";
+        return Number(n).toLocaleString("en-US");
+      }
+
+      function addKv(dl, key, val, title) {
+        dl.appendChild(el("dt", null, key));
+        const dd = el("dd", title ? { title: title } : null, val);
+        dl.appendChild(dd);
+      }
+
+      function setBadge(node, cls, icon, label) {
+        node.className = "badge " + cls;
+        node.textContent = icon + " " + label;
+      }
+
+      function renderFlags(metrics) {
+        const grid = document.getElementById("flags-grid");
+        clear(grid);
+        if (!metrics) {
+          grid.appendChild(el("p", { class: "kpi-sub" }, "Consensus flags withheld while RPCs disagree. Inspect both endpoints below."));
+          return;
+        }
+        const items = [
+          ["Bunker Mode", metrics.is_bunker_mode_active, "ACTIVE", "OFF (Turbo)"],
+          ["WithdrawalQueue Paused", metrics.is_withdrawal_queue_paused, "PAUSED", "OPEN"],
+          ["stETH Staking Paused", metrics.is_staking_paused, "PAUSED", "OPEN"],
+          ["stETH Stopped", metrics.is_staking_stopped, "STOPPED", "RUNNING"],
+          ["CSM 0x01 Paused", metrics.csm_0x01.is_paused, "PAUSED", "OPEN"],
+          ["CSM 0x02 Paused", metrics.csm_0x02.is_paused, "PAUSED", "OPEN"],
+        ];
+        for (const [label, isBad, badTxt, okTxt] of items) {
+          const item = el("div", { class: "flag-item" });
+          item.appendChild(el("span", { class: "flag-label" }, label));
+          item.appendChild(
+            el("span", { class: "flag-state " + (isBad ? "bad" : "ok") }, (isBad ? "✕ " : "✓ ") + (isBad ? badTxt : okTxt))
+          );
+          grid.appendChild(item);
+        }
+      }
+
+      function renderCsm(dlId, badgeId, csm) {
+        const dl = document.getElementById(dlId);
+        const badge = document.getElementById(badgeId);
+        clear(dl);
+        if (!csm) {
+          setBadge(badge, "warn", "▲", "Unavailable");
+          addKv(dl, "Status", "Withheld on RPC divergence");
+          return;
+        }
+        setBadge(badge, csm.is_paused ? "bad" : "ok", csm.is_paused ? "✕" : "✓", csm.is_paused ? "Paused" : "Active");
+        addKv(dl, "Node operators", fmtInt(csm.node_operators_count));
+        addKv(dl, "Active validators", fmtInt(csm.active_validators));
+        addKv(dl, "Total deposited", fmtInt(csm.total_deposited_validators));
+        addKv(dl, "Total exited", fmtInt(csm.total_exited_validators));
+        addKv(dl, "Depositable now", fmtInt(csm.depositable_validators_count));
+        addKv(dl, "Module nonce", fmtInt(csm.nonce));
+        const tq = csm.topup_queue;
+        addKv(
+          dl,
+          "Top-up queue",
+          tq.enabled ? `${fmtInt(tq.length)} / ${fmtInt(tq.limit)} (head ${fmtInt(tq.head)})` : "Disabled"
+        );
+        addKv(dl, "Pending deposit batches (p0-p5)", fmtInt(csm.pending_queue_batches_total));
+      }
+
+      function renderRpcCard(titleId, badgeId, dlId, snap) {
+        const title = document.getElementById(titleId);
+        const badge = document.getElementById(badgeId);
+        const dl = document.getElementById(dlId);
+        clear(dl);
+        title.textContent = snap.name + " (" + snap.id + ")";
+        setBadge(badge, snap.ok ? "ok" : "bad", snap.ok ? "✓" : "✕", snap.ok ? "OK" : "Error");
+        addKv(dl, "Endpoint", snap.url);
+        addKv(dl, "Head block seen", snap.head_block_number !== null ? fmtInt(snap.head_block_number) : "null");
+        addKv(dl, "Latency", fmtInt(snap.latency_ms) + " ms");
+        if (snap.ok && snap.metrics) {
+          addKv(dl, "Unfinalized stETH", fmtEthShort(snap.metrics.unfinalized_steth_eth, 2), snap.metrics.unfinalized_steth_wei + " wei");
+          addKv(dl, "Instant ETH buffer", fmtEthShort(snap.metrics.instant_available_eth, 2), snap.metrics.instant_available_eth_wei + " wei");
+          addKv(dl, "Coverage ratio", snap.metrics.instant_coverage_pct !== null ? snap.metrics.instant_coverage_pct + "%" : "empty queue");
+        } else {
+          addKv(dl, "Error", snap.error || "Unknown error");
+        }
+      }
+
+      function renderChart(history) {
+        const box = document.getElementById("chart-box");
+        clear(box);
+        const valid = history.filter((r) => r.metrics !== null);
+        if (valid.length === 0) {
+          box.appendChild(el("p", { class: "kpi-sub" }, "No consensus readings available to chart yet."));
+          return;
+        }
+        const width = 760;
+        const height = 190;
+        const padL = 62;
+        const padR = 16;
+        const padT = 16;
+        const padB = 34;
+        const plotW = width - padL - padR;
+        const plotH = height - padT - padB;
+
+        const qVals = valid.map((r) => Number(r.metrics.unfinalized_steth_eth));
+        const bVals = valid.map((r) => Number(r.metrics.instant_available_eth));
+        const maxVal = Math.max(1, ...qVals, ...bVals) * 1.1;
+
+        const xAt = (i) => valid.length === 1 ? padL + plotW / 2 : padL + (i / (valid.length - 1)) * plotW;
+        const yAt = (v) => padT + plotH - (v / maxVal) * plotH;
+
+        const svgNs = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNs, "svg");
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        svg.setAttribute("class", "chart-svg");
+        svg.setAttribute("role", "img");
+        svg.setAttribute("aria-label", `History chart across ${valid.length} reading(s): unfinalized stETH vs instant ETH buffer.`);
+
+        for (let t = 0; t <= 2; t++) {
+          const val = (maxVal * t) / 2;
+          const y = yAt(val);
+          const line = document.createElementNS(svgNs, "line");
+          line.setAttribute("x1", String(padL));
+          line.setAttribute("x2", String(width - padR));
+          line.setAttribute("y1", String(y));
+          line.setAttribute("y2", String(y));
+          line.setAttribute("stroke", "currentColor");
+          line.setAttribute("stroke-opacity", "0.2");
+          svg.appendChild(line);
+
+          const label = document.createElementNS(svgNs, "text");
+          label.setAttribute("x", String(padL - 8));
+          label.setAttribute("y", String(y + 4));
+          label.setAttribute("text-anchor", "end");
+          label.setAttribute("fill", "currentColor");
+          label.setAttribute("font-size", "11");
+          label.textContent = Math.round(val).toLocaleString("en-US");
+          svg.appendChild(label);
+        }
+
+        function drawSeries(vals, color, dashed) {
+          if (vals.length > 1) {
+            const path = document.createElementNS(svgNs, "path");
+            const d = vals.map((v, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(" ");
+            path.setAttribute("d", d);
+            path.setAttribute("fill", "none");
+            path.setAttribute("stroke", color);
+            path.setAttribute("stroke-width", "2.5");
+            if (dashed) path.setAttribute("stroke-dasharray", "6 4");
+            svg.appendChild(path);
+          }
+          const lastIdx = vals.length - 1;
+          const dot = document.createElementNS(svgNs, "circle");
+          dot.setAttribute("cx", xAt(lastIdx).toFixed(1));
+          dot.setAttribute("cy", yAt(vals[lastIdx]).toFixed(1));
+          dot.setAttribute("r", "4.5");
+          dot.setAttribute("fill", color);
+          svg.appendChild(dot);
+        }
+
+        drawSeries(qVals, "var(--accent)", false);
+        drawSeries(bVals, "var(--ok-fg)", true);
+
+        const firstLbl = document.createElementNS(svgNs, "text");
+        firstLbl.setAttribute("x", String(padL));
+        firstLbl.setAttribute("y", String(height - 10));
+        firstLbl.setAttribute("fill", "currentColor");
+        firstLbl.setAttribute("font-size", "11");
+        firstLbl.textContent = "#" + valid[0].block_number;
+        svg.appendChild(firstLbl);
+
+        if (valid.length > 1) {
+          const lastLbl = document.createElementNS(svgNs, "text");
+          lastLbl.setAttribute("x", String(width - padR));
+          lastLbl.setAttribute("y", String(height - 10));
+          lastLbl.setAttribute("text-anchor", "end");
+          lastLbl.setAttribute("fill", "currentColor");
+          lastLbl.setAttribute("font-size", "11");
+          lastLbl.textContent = "#" + valid[valid.length - 1].block_number;
+          svg.appendChild(lastLbl);
+        }
+
+        box.appendChild(svg);
+        const legend = el(
+          "p",
+          { class: "kpi-sub", style: "margin-block-start: 0.4rem;" },
+          `Solid line: unfinalized stETH (${fmtEthShort(String(qVals[qVals.length - 1]), 2)} latest). Dashed line: instant ETH buffer (${fmtEthShort(String(bVals[bVals.length - 1]), 2)} latest). ${valid.length === 1 ? "Single snapshot so far; hourly GitHub Actions runs build the time series." : `${valid.length} readings plotted.`}`
+        );
+        box.appendChild(legend);
+      }
+
+      async function loadFeed() {
+        const errBox = document.getElementById("load-error");
+        try {
+          const resp = await fetch("feed.json", { cache: "no-store" });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const feed = await resp.json();
+          render(feed);
+        } catch (err) {
+          errBox.textContent = "Failed to load feed.json: " + err.message;
+          errBox.classList.remove("hidden");
+        }
+      }
+
+      function render(feed) {
+        const lat = feed.latest;
+        const m = lat.metrics;
+
+        const alertBadge = document.getElementById("alert-badge");
+        if (lat.alert_level === "NORMAL") {
+          setBadge(alertBadge, "ok", "✓", "NORMAL");
+        } else if (lat.alert_level === "ELEVATED") {
+          setBadge(alertBadge, "warn", "▲", "ELEVATED");
+        } else {
+          setBadge(alertBadge, "bad", "✕", lat.alert_level);
+        }
+
+        const rpcBadge = document.getElementById("rpc-badge");
+        if (lat.rpc_agreement === "agree") {
+          setBadge(rpcBadge, "ok", "✓", "Dual-RPC Agree");
+        } else if (lat.rpc_agreement === "single_source") {
+          setBadge(rpcBadge, "warn", "▲", "Single RPC Source");
+        } else {
+          setBadge(rpcBadge, "bad", "✕", "RPC Divergence");
+        }
+
+        if (lat.rpc_divergence === true) {
+          const divBanner = document.getElementById("divergence-banner");
+          divBanner.textContent = "Dual-RPC divergence detected at block " + lat.block_number + ". Top-level consensus metrics are withheld (null); inspect both rpc_a and rpc_b readings below.";
+          divBanner.classList.remove("hidden");
+        }
+
+        document.getElementById("as-of-utc").textContent = lat.as_of_utc || "null";
+        const blkLink = document.getElementById("block-link");
+        blkLink.textContent = fmtInt(lat.block_number);
+        blkLink.href = "https://etherscan.io/block/" + lat.block_number;
+        document.getElementById("head-delta").textContent = lat.head_block_delta !== null ? lat.head_block_delta + " blk" : "null";
+        document.getElementById("history-count").textContent = fmtInt(feed.history_count);
+        document.getElementById("repro-block").textContent = String(lat.block_number);
+        document.getElementById("footer-meta").textContent = `Schema v${feed.schema_version} · Chain ${feed.chain_id} (${feed.chain})`;
+
+        if (m) {
+          document.getElementById("kpi-unfinalized").textContent = fmtEthShort(m.unfinalized_steth_eth, 2);
+          document.getElementById("kpi-unfinalized-sub").textContent = `${fmtInt(m.unfinalized_request_number)} unfinalized requests (#${fmtInt(m.last_finalized_request_id + 1)} to #${fmtInt(m.last_request_id)})`;
+          document.getElementById("kpi-instant").textContent = fmtEthShort(m.instant_available_eth, 2);
+          document.getElementById("kpi-coverage").textContent = m.instant_coverage_pct !== null ? m.instant_coverage_pct + "%" : "Empty queue";
+          document.getElementById("kpi-coverage-sub").textContent = m.instant_coverage_state === "empty_queue"
+            ? "No unfinalized withdrawals"
+            : `Shortfall: ${fmtEthShort(m.shortfall_eth, 2)}`;
+          document.getElementById("kpi-pooled").textContent = fmtEthShort(m.total_pooled_ether_eth, 0);
+          document.getElementById("kpi-pooled-sub").textContent = `Share rate: ${m.share_rate_eth} ETH/share`;
+        } else {
+          for (const id of ["kpi-unfinalized", "kpi-instant", "kpi-coverage", "kpi-pooled"]) {
+            document.getElementById(id).textContent = "Withheld";
+          }
+          document.getElementById("kpi-unfinalized-sub").textContent = "RPC endpoints disagree; inspect both below.";
+        }
+
+        renderFlags(m);
+
+        const dlLiq = document.getElementById("dl-liquidity");
+        const dlQ = document.getElementById("dl-queue");
+        clear(dlLiq);
+        clear(dlQ);
+        if (m) {
+          addKv(dlLiq, "stETH buffered Ether", fmtEthShort(m.buffered_ether_eth, 4), m.buffered_ether_wei + " wei");
+          addKv(dlLiq, "WithdrawalVault balance", fmtEthShort(m.withdrawal_vault_balance_eth, 4), m.withdrawal_vault_balance_wei + " wei");
+          addKv(dlLiq, "ELRewardsVault balance", fmtEthShort(m.el_rewards_vault_balance_eth, 4), m.el_rewards_vault_balance_wei + " wei");
+          addKv(dlLiq, "Total instant ETH", fmtEthShort(m.instant_available_eth, 4), m.instant_available_eth_wei + " wei");
+          addKv(dlLiq, "Current stake limit", fmtEthShort(m.current_stake_limit_eth, 2), m.current_stake_limit_wei + " wei");
+          addKv(dlLiq, "Max stake limit", fmtEthShort(m.max_stake_limit_eth, 2), m.max_stake_limit_wei + " wei");
+
+          addKv(dlQ, "Unfinalized stETH", fmtEthShort(m.unfinalized_steth_eth, 4), m.unfinalized_steth_wei + " wei");
+          addKv(dlQ, "Unfinalized requests", fmtInt(m.unfinalized_request_number) + (m.request_count_consistent ? " (verified)" : " (MISMATCH)"));
+          addKv(dlQ, "Last finalized ID", fmtInt(m.last_finalized_request_id));
+          addKv(dlQ, "Last request ID", fmtInt(m.last_request_id));
+          addKv(dlQ, "Locked ETH (claimable)", fmtEthShort(m.locked_ether_in_queue_eth, 4), m.locked_ether_in_queue_wei + " wei");
+          addKv(dlQ, "Queue contract ETH", fmtEthShort(m.wq_eth_balance_eth, 4), m.wq_eth_balance_wei + " wei");
+          addKv(dlQ, "WQ unallocated ETH", fmtEthShort(m.wq_unallocated_eth, 4), m.wq_unallocated_eth_wei + " wei");
+          addKv(dlQ, "Bunker since (UTC)", m.bunker_mode_since_utc || "null (inactive)");
+        } else {
+          addKv(dlLiq, "Status", "Withheld on RPC divergence");
+          addKv(dlQ, "Status", "Withheld on RPC divergence");
+        }
+
+        renderCsm("dl-csm1", "csm1-badge", m ? m.csm_0x01 : null);
+        renderCsm("dl-csm2", "csm2-badge", m ? m.csm_0x02 : null);
+
+        renderRpcCard("rpc-a-title", "rpc-a-badge", "dl-rpc-a", lat.rpc_a);
+        renderRpcCard("rpc-b-title", "rpc-b-badge", "dl-rpc-b", lat.rpc_b);
+
+        if (lat.rpc_divergent_fields && lat.rpc_divergent_fields.length > 0) {
+          document.getElementById("divergent-fields-wrap").classList.remove("hidden");
+          const dtb = document.getElementById("divergent-tbody");
+          clear(dtb);
+          for (const item of lat.rpc_divergent_fields) {
+            const tr = el("tr");
+            tr.appendChild(el("td", { class: "mono" }, item.field));
+            tr.appendChild(el("td", { class: "num mono" }, String(item.rpc_a)));
+            tr.appendChild(el("td", { class: "num mono" }, String(item.rpc_b)));
+            tr.appendChild(el("td", { class: "num mono" }, item.delta_a_minus_b === null ? "n/a" : item.delta_a_minus_b));
+            dtb.appendChild(tr);
+          }
+        }
+
+        renderChart(feed.history || []);
+
+        const htb = document.getElementById("history-tbody");
+        clear(htb);
+        const recent = (feed.history || []).slice().reverse().slice(0, 50);
+        for (const row of recent) {
+          const rm = row.metrics;
+          const tr = el("tr");
+          const th = el("th", { scope: "row" });
+          th.appendChild(el("a", { href: "https://etherscan.io/block/" + row.block_number, rel: "noopener noreferrer", class: "mono" }, fmtInt(row.block_number)));
+          tr.appendChild(th);
+          tr.appendChild(el("td", { "data-label": "As Of (UTC)", class: "mono" }, row.as_of_utc || "null"));
+          tr.appendChild(el("td", { "data-label": "RPC Check" }, row.rpc_agreement));
+          tr.appendChild(el("td", { "data-label": "Alert" }, row.alert_level));
+          tr.appendChild(el("td", { "data-label": "Unfinalized stETH", class: "num mono" }, rm ? fmtEthShort(rm.unfinalized_steth_eth, 2) : "null"));
+          tr.appendChild(el("td", { "data-label": "Instant ETH", class: "num mono" }, rm ? fmtEthShort(rm.instant_available_eth, 2) : "null"));
+          tr.appendChild(el("td", { "data-label": "Coverage", class: "num mono" }, rm && rm.instant_coverage_pct !== null ? rm.instant_coverage_pct + "%" : (rm ? "empty" : "null")));
+          tr.appendChild(el("td", { "data-label": "Queue Reqs", class: "num mono" }, rm ? fmtInt(rm.unfinalized_request_number) : "null"));
+          tr.appendChild(el("td", { "data-label": "CSM 0x01 Active", class: "num mono" }, rm ? fmtInt(rm.csm_0x01.active_validators) : "null"));
+          tr.appendChild(el("td", { "data-label": "CSM 0x02 Active", class: "num mono" }, rm ? fmtInt(rm.csm_0x02.active_validators) : "null"));
+          htb.appendChild(tr);
+        }
+
+        const ctb = document.getElementById("contracts-tbody");
+        clear(ctb);
+        for (const info of Object.values(feed.contracts || {})) {
+          const tr = el("tr");
+          tr.appendChild(el("th", { scope: "row" }, info.label));
+          const tdAddr = el("td", { "data-label": "Address", class: "mono addr" });
+          tdAddr.appendChild(el("a", { href: "https://etherscan.io/address/" + info.address, rel: "noopener noreferrer" }, info.address));
+          tr.appendChild(tdAddr);
+          const tdRef = el("td", { "data-label": "Reference" });
+          tdRef.appendChild(el("a", { href: info.source, rel: "noopener noreferrer" }, "docs.lido.fi"));
+          tr.appendChild(tdRef);
+          ctb.appendChild(tr);
+        }
+
+        const cavList = document.getElementById("caveats-list");
+        clear(cavList);
+        for (const cav of (feed.methodology && feed.methodology.caveats) || []) {
+          cavList.appendChild(el("li", null, cav));
+        }
+      }
+
+      loadFeed();
+    })();
+  </script>
+</body>
+</html>
