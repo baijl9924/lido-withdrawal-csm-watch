@@ -150,7 +150,7 @@
     }
 
     .container {
-      max-inline-size: 74rem;
+      max-inline-size: 78rem;
       margin-inline: auto;
       padding-inline: 1rem;
       padding-block: 1.5rem 3rem;
@@ -306,7 +306,7 @@
 
     .two-col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
       gap: 1rem;
     }
 
@@ -330,14 +330,15 @@
 
     dl.kv {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 0.32rem 0.75rem;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.35rem 0.75rem;
       margin: 0;
       font-size: 0.88rem;
     }
 
     dl.kv dt {
       color: var(--muted);
+      overflow-wrap: break-word;
     }
 
     dl.kv dd {
@@ -350,8 +351,8 @@
 
     .flags-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 0.65rem;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.6rem;
     }
 
     .flag-item {
@@ -403,14 +404,14 @@
       inline-size: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 0.86rem;
+      font-size: 0.81rem;
       font-variant-numeric: tabular-nums;
     }
 
     caption {
       text-align: start;
-      padding: 0.55rem 0.75rem;
-      font-size: 0.84rem;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.82rem;
       color: var(--muted);
       background: var(--surface-alt);
       border-block-end: 1px solid var(--border-soft);
@@ -424,7 +425,7 @@
     }
 
     th, td {
-      padding: 0.55rem 0.7rem;
+      padding: 0.48rem 0.5rem;
       border-block-end: 1px solid var(--border-soft);
       text-align: start;
       white-space: nowrap;
@@ -446,10 +447,16 @@
       .table-wrapper table.responsive,
       .table-wrapper table.responsive thead,
       .table-wrapper table.responsive tbody,
+      .table-wrapper table.responsive caption,
       .table-wrapper table.responsive tr,
       .table-wrapper table.responsive th,
       .table-wrapper table.responsive td {
         display: block;
+      }
+
+      .table-wrapper table.responsive caption {
+        white-space: normal;
+        inline-size: 100%;
       }
 
       .table-wrapper table.responsive thead {
@@ -477,6 +484,7 @@
         padding-block: 0.25rem;
         white-space: normal;
         text-align: end;
+        overflow-wrap: anywhere;
       }
 
       .table-wrapper table.responsive td::before {
@@ -484,6 +492,7 @@
         color: var(--muted);
         font-weight: 500;
         text-align: start;
+        flex-shrink: 0;
       }
     }
 
@@ -508,15 +517,44 @@
       border-radius: 0.45rem;
       background: var(--surface-alt);
       border: 1px solid var(--border-soft);
-      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-inline-size: 100%;
       font-size: 0.8rem;
       line-height: 1.45;
+    }
+
+    pre.code-block code {
+      display: block;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 480px) {
+      .table-wrapper {
+        max-block-size: none;
+      }
+      section.panel {
+        padding: 0.95rem 0.9rem;
+      }
+      dl.kv {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+      }
+      dl.kv dt {
+        margin-block-start: 0.35rem;
+        font-size: 0.8rem;
+      }
+      dl.kv dd {
+        text-align: start;
+      }
     }
 
     ul.clean {
       margin: 0.4rem 0 0;
       padding-inline-start: 1.2rem;
       font-size: 0.9rem;
+      overflow-wrap: break-word;
     }
 
     ul.clean li + li {
@@ -675,14 +713,14 @@
               <tr>
                 <th>Block</th>
                 <th>As Of (UTC)</th>
-                <th>RPC Check</th>
+                <th>RPC</th>
                 <th>Alert</th>
-                <th class="num">Unfinalized stETH</th>
+                <th class="num">Unfinalized</th>
                 <th class="num">Instant ETH</th>
                 <th class="num">Coverage</th>
-                <th class="num">Queue Reqs</th>
-                <th class="num">CSM 0x01 Active</th>
-                <th class="num">CSM 0x02 Active</th>
+                <th class="num">Reqs</th>
+                <th class="num">CSM 0x01</th>
+                <th class="num">CSM 0x02</th>
               </tr>
             </thead>
             <tbody id="history-tbody"></tbody>
