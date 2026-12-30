@@ -4,7 +4,7 @@
   "title": "Lido Withdrawal Queue, Turbo/Bunker Mode, stETH Buffer & CSM Monitor",
   "chain_id": 1,
   "chain": "ethereum-mainnet",
-  "generated_at_utc": "2026-12-30T08:59:03Z",
+  "generated_at_utc": "2026-12-30T16:56:13Z",
   "license": {
     "code": "MIT",
     "data": "CC0-1.0"
@@ -73,25 +73,26 @@
     ]
   },
   "history_order": "chronological_asc",
-  "history_count": 19,
+  "history_count": 20,
   "latest": {
-    "as_of_utc": "2026-12-30T08:58:35Z",
-    "collected_at_utc": "2026-12-30T08:59:03Z",
-    "block_number": 26742072,
-    "block_hex": "0x1980d38",
-    "block_timestamp_unix": 1798621115,
+    "as_of_utc": "2026-12-30T16:55:47Z",
+    "collected_at_utc": "2026-12-30T16:56:13Z",
+    "block_number": 26744447,
+    "block_hex": "0x198167f",
+    "block_timestamp_unix": 1798649747,
     "head_block_delta": 0,
     "rpc_agreement": "agree",
     "rpc_divergence": false,
     "rpc_divergent_fields": [],
-    "alert_level": "ELEVATED",
+    "alert_level": "BUNKER_OR_PAUSED",
     "alert_reasons": [
-      "large_unfinalized_queue_low_instant_buffer"
+      "csm_0x01_paused",
+      "csm_0x02_paused"
     ],
     "metrics": {
-      "total_pooled_ether_wei": "9618543090016738882549602",
-      "total_shares_wei": "7674605851696792863378949",
-      "buffered_ether_wei": "531212872178235339797",
+      "total_pooled_ether_wei": "9634830817584814364188164",
+      "total_shares_wei": "7687115681740573056584595",
+      "buffered_ether_wei": "16241329224777717505110",
       "current_stake_limit_wei": "150000000000000000000000",
       "is_staking_paused": false,
       "is_staking_limit_set": true,
@@ -102,22 +103,22 @@
       "is_bunker_mode_active": false,
       "bunker_mode_since_raw": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
       "bunker_mode_since_utc": null,
-      "last_request_id": 145454,
-      "last_finalized_request_id": 144297,
-      "unfinalized_request_number": 1157,
-      "unfinalized_steth_wei": "244454836798052566930124",
-      "locked_ether_in_queue_wei": "47859425234731909538247",
-      "wq_eth_balance_wei": "47859425234731909538247",
-      "withdrawal_vault_balance_wei": "1027274428934000000000",
-      "el_rewards_vault_balance_wei": "48984286017157745380",
+      "last_request_id": 145477,
+      "last_finalized_request_id": 144298,
+      "unfinalized_request_number": 1179,
+      "unfinalized_steth_wei": "247676551016016035180618",
+      "locked_ether_in_queue_wei": "23435365687050897161415",
+      "wq_eth_balance_wei": "23435365687050897161415",
+      "withdrawal_vault_balance_wei": "8916293388530000000000",
+      "el_rewards_vault_balance_wei": "6018196415144197144",
       "csm_0x01": {
         "node_operators_count": 653,
         "total_exited_validators": 3889,
-        "total_deposited_validators": 27869,
-        "active_validators": 23980,
-        "depositable_validators_count": 3,
-        "nonce": 8150,
-        "is_paused": false,
+        "total_deposited_validators": 27872,
+        "active_validators": 23983,
+        "depositable_validators_count": 0,
+        "nonce": 8151,
+        "is_paused": true,
         "topup_queue": {
           "enabled": false,
           "limit": 0,
@@ -151,12 +152,12 @@
             "pending_batches": 0
           },
           "5": {
-            "head": 1388,
+            "head": 1389,
             "tail": 1389,
-            "pending_batches": 1
+            "pending_batches": 0
           }
         },
-        "pending_queue_batches_total": 1
+        "pending_queue_batches_total": 0
       },
       "csm_0x02": {
         "node_operators_count": 35,
@@ -164,8 +165,8 @@
         "total_deposited_validators": 37,
         "active_validators": 37,
         "depositable_validators_count": 0,
-        "nonce": 164,
-        "is_paused": false,
+        "nonce": 165,
+        "is_paused": true,
         "topup_queue": {
           "enabled": true,
           "limit": 32,
@@ -206,27 +207,27 @@
         },
         "pending_queue_batches_total": 29
       },
-      "total_pooled_ether_eth": "9618543.090016",
-      "buffered_ether_eth": "531.212872",
-      "withdrawal_vault_balance_eth": "1027.274428",
-      "el_rewards_vault_balance_eth": "48.984286",
+      "total_pooled_ether_eth": "9634830.817584",
+      "buffered_ether_eth": "16241.329224",
+      "withdrawal_vault_balance_eth": "8916.293388",
+      "el_rewards_vault_balance_eth": "6.018196",
       "current_stake_limit_eth": "150000.000000",
       "max_stake_limit_eth": "150000.000000",
-      "instant_available_eth_wei": "1607471587129393085177",
-      "instant_available_eth": "1607.471587",
-      "unfinalized_steth_eth": "244454.836798",
-      "shortfall_eth_wei": "242847365210923173844947",
-      "shortfall_eth": "242847.365210",
-      "locked_ether_in_queue_eth": "47859.425234",
-      "wq_eth_balance_eth": "47859.425234",
+      "instant_available_eth_wei": "25163640809722861702254",
+      "instant_available_eth": "25163.640809",
+      "unfinalized_steth_eth": "247676.551016",
+      "shortfall_eth_wei": "222512910206293173478364",
+      "shortfall_eth": "222512.910206",
+      "locked_ether_in_queue_eth": "23435.365687",
+      "wq_eth_balance_eth": "23435.365687",
       "wq_unallocated_eth_wei": "0",
       "wq_unallocated_eth": "0.000000",
-      "share_rate_wei_per_share": "1253294732769912519",
-      "share_rate_eth": "1.253294",
-      "request_id_delta": 1157,
+      "share_rate_wei_per_share": "1253373985312944500",
+      "share_rate_eth": "1.253373",
+      "request_id_delta": 1179,
       "request_count_consistent": true,
-      "instant_coverage_ratio": "0.006575",
-      "instant_coverage_pct": "0.6575",
+      "instant_coverage_ratio": "0.101598",
+      "instant_coverage_pct": "10.1598",
       "instant_coverage_state": "partial_buffer"
     },
     "rpc_a": {
@@ -235,12 +236,12 @@
       "url": "https://ethereum-rpc.publicnode.com",
       "ok": true,
       "error": null,
-      "latency_ms": 164,
-      "block_timestamp_unix": 1798621115,
+      "latency_ms": 112,
+      "block_timestamp_unix": 1798649747,
       "metrics": {
-        "total_pooled_ether_wei": "9618543090016738882549602",
-        "total_shares_wei": "7674605851696792863378949",
-        "buffered_ether_wei": "531212872178235339797",
+        "total_pooled_ether_wei": "9634830817584814364188164",
+        "total_shares_wei": "7687115681740573056584595",
+        "buffered_ether_wei": "16241329224777717505110",
         "current_stake_limit_wei": "150000000000000000000000",
         "is_staking_paused": false,
         "is_staking_limit_set": true,
@@ -251,22 +252,22 @@
         "is_bunker_mode_active": false,
         "bunker_mode_since_raw": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
         "bunker_mode_since_utc": null,
-        "last_request_id": 145454,
-        "last_finalized_request_id": 144297,
-        "unfinalized_request_number": 1157,
-        "unfinalized_steth_wei": "244454836798052566930124",
-        "locked_ether_in_queue_wei": "47859425234731909538247",
-        "wq_eth_balance_wei": "47859425234731909538247",
-        "withdrawal_vault_balance_wei": "1027274428934000000000",
-        "el_rewards_vault_balance_wei": "48984286017157745380",
+        "last_request_id": 145477,
+        "last_finalized_request_id": 144298,
+        "unfinalized_request_number": 1179,
+        "unfinalized_steth_wei": "247676551016016035180618",
+        "locked_ether_in_queue_wei": "23435365687050897161415",
+        "wq_eth_balance_wei": "23435365687050897161415",
+        "withdrawal_vault_balance_wei": "8916293388530000000000",
+        "el_rewards_vault_balance_wei": "6018196415144197144",
         "csm_0x01": {
           "node_operators_count": 653,
           "total_exited_validators": 3889,
-          "total_deposited_validators": 27869,
-          "active_validators": 23980,
-          "depositable_validators_count": 3,
-          "nonce": 8150,
-          "is_paused": false,
+          "total_deposited_validators": 27872,
+          "active_validators": 23983,
+          "depositable_validators_count": 0,
+          "nonce": 8151,
+          "is_paused": true,
           "topup_queue": {
             "enabled": false,
             "limit": 0,
@@ -300,12 +301,12 @@
               "pending_batches": 0
             },
             "5": {
-              "head": 1388,
+              "head": 1389,
               "tail": 1389,
-              "pending_batches": 1
+              "pending_batches": 0
             }
           },
-          "pending_queue_batches_total": 1
+          "pending_queue_batches_total": 0
         },
         "csm_0x02": {
           "node_operators_count": 35,
@@ -313,8 +314,8 @@
           "total_deposited_validators": 37,
           "active_validators": 37,
           "depositable_validators_count": 0,
-          "nonce": 164,
-          "is_paused": false,
+          "nonce": 165,
+          "is_paused": true,
           "topup_queue": {
             "enabled": true,
             "limit": 32,
@@ -355,30 +356,30 @@
           },
           "pending_queue_batches_total": 29
         },
-        "total_pooled_ether_eth": "9618543.090016",
-        "buffered_ether_eth": "531.212872",
-        "withdrawal_vault_balance_eth": "1027.274428",
-        "el_rewards_vault_balance_eth": "48.984286",
+        "total_pooled_ether_eth": "9634830.817584",
+        "buffered_ether_eth": "16241.329224",
+        "withdrawal_vault_balance_eth": "8916.293388",
+        "el_rewards_vault_balance_eth": "6.018196",
         "current_stake_limit_eth": "150000.000000",
         "max_stake_limit_eth": "150000.000000",
-        "instant_available_eth_wei": "1607471587129393085177",
-        "instant_available_eth": "1607.471587",
-        "unfinalized_steth_eth": "244454.836798",
-        "shortfall_eth_wei": "242847365210923173844947",
-        "shortfall_eth": "242847.365210",
-        "locked_ether_in_queue_eth": "47859.425234",
-        "wq_eth_balance_eth": "47859.425234",
+        "instant_available_eth_wei": "25163640809722861702254",
+        "instant_available_eth": "25163.640809",
+        "unfinalized_steth_eth": "247676.551016",
+        "shortfall_eth_wei": "222512910206293173478364",
+        "shortfall_eth": "222512.910206",
+        "locked_ether_in_queue_eth": "23435.365687",
+        "wq_eth_balance_eth": "23435.365687",
         "wq_unallocated_eth_wei": "0",
         "wq_unallocated_eth": "0.000000",
-        "share_rate_wei_per_share": "1253294732769912519",
-        "share_rate_eth": "1.253294",
-        "request_id_delta": 1157,
+        "share_rate_wei_per_share": "1253373985312944500",
+        "share_rate_eth": "1.253373",
+        "request_id_delta": 1179,
         "request_count_consistent": true,
-        "instant_coverage_ratio": "0.006575",
-        "instant_coverage_pct": "0.6575",
+        "instant_coverage_ratio": "0.101598",
+        "instant_coverage_pct": "10.1598",
         "instant_coverage_state": "partial_buffer"
       },
-      "head_block_number": 26742074
+      "head_block_number": 26744449
     },
     "rpc_b": {
       "id": "drpc",
@@ -386,12 +387,12 @@
       "url": "https://eth.drpc.org",
       "ok": true,
       "error": null,
-      "latency_ms": 687,
-      "block_timestamp_unix": 1798621115,
+      "latency_ms": 398,
+      "block_timestamp_unix": 1798649747,
       "metrics": {
-        "total_pooled_ether_wei": "9618543090016738882549602",
-        "total_shares_wei": "7674605851696792863378949",
-        "buffered_ether_wei": "531212872178235339797",
+        "total_pooled_ether_wei": "9634830817584814364188164",
+        "total_shares_wei": "7687115681740573056584595",
+        "buffered_ether_wei": "16241329224777717505110",
         "current_stake_limit_wei": "150000000000000000000000",
         "is_staking_paused": false,
         "is_staking_limit_set": true,
@@ -402,22 +403,22 @@
         "is_bunker_mode_active": false,
         "bunker_mode_since_raw": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
         "bunker_mode_since_utc": null,
-        "last_request_id": 145454,
-        "last_finalized_request_id": 144297,
-        "unfinalized_request_number": 1157,
-        "unfinalized_steth_wei": "244454836798052566930124",
-        "locked_ether_in_queue_wei": "47859425234731909538247",
-        "wq_eth_balance_wei": "47859425234731909538247",
-        "withdrawal_vault_balance_wei": "1027274428934000000000",
-        "el_rewards_vault_balance_wei": "48984286017157745380",
+        "last_request_id": 145477,
+        "last_finalized_request_id": 144298,
+        "unfinalized_request_number": 1179,
+        "unfinalized_steth_wei": "247676551016016035180618",
+        "locked_ether_in_queue_wei": "23435365687050897161415",
+        "wq_eth_balance_wei": "23435365687050897161415",
+        "withdrawal_vault_balance_wei": "8916293388530000000000",
+        "el_rewards_vault_balance_wei": "6018196415144197144",
         "csm_0x01": {
           "node_operators_count": 653,
           "total_exited_validators": 3889,
-          "total_deposited_validators": 27869,
-          "active_validators": 23980,
-          "depositable_validators_count": 3,
-          "nonce": 8150,
-          "is_paused": false,
+          "total_deposited_validators": 27872,
+          "active_validators": 23983,
+          "depositable_validators_count": 0,
+          "nonce": 8151,
+          "is_paused": true,
           "topup_queue": {
             "enabled": false,
             "limit": 0,
@@ -451,12 +452,12 @@
               "pending_batches": 0
             },
             "5": {
-              "head": 1388,
+              "head": 1389,
               "tail": 1389,
-              "pending_batches": 1
+              "pending_batches": 0
             }
           },
-          "pending_queue_batches_total": 1
+          "pending_queue_batches_total": 0
         },
         "csm_0x02": {
           "node_operators_count": 35,
@@ -464,8 +465,8 @@
           "total_deposited_validators": 37,
           "active_validators": 37,
           "depositable_validators_count": 0,
-          "nonce": 164,
-          "is_paused": false,
+          "nonce": 165,
+          "is_paused": true,
           "topup_queue": {
             "enabled": true,
             "limit": 32,
@@ -506,30 +507,30 @@
           },
           "pending_queue_batches_total": 29
         },
-        "total_pooled_ether_eth": "9618543.090016",
-        "buffered_ether_eth": "531.212872",
-        "withdrawal_vault_balance_eth": "1027.274428",
-        "el_rewards_vault_balance_eth": "48.984286",
+        "total_pooled_ether_eth": "9634830.817584",
+        "buffered_ether_eth": "16241.329224",
+        "withdrawal_vault_balance_eth": "8916.293388",
+        "el_rewards_vault_balance_eth": "6.018196",
         "current_stake_limit_eth": "150000.000000",
         "max_stake_limit_eth": "150000.000000",
-        "instant_available_eth_wei": "1607471587129393085177",
-        "instant_available_eth": "1607.471587",
-        "unfinalized_steth_eth": "244454.836798",
-        "shortfall_eth_wei": "242847365210923173844947",
-        "shortfall_eth": "242847.365210",
-        "locked_ether_in_queue_eth": "47859.425234",
-        "wq_eth_balance_eth": "47859.425234",
+        "instant_available_eth_wei": "25163640809722861702254",
+        "instant_available_eth": "25163.640809",
+        "unfinalized_steth_eth": "247676.551016",
+        "shortfall_eth_wei": "222512910206293173478364",
+        "shortfall_eth": "222512.910206",
+        "locked_ether_in_queue_eth": "23435.365687",
+        "wq_eth_balance_eth": "23435.365687",
         "wq_unallocated_eth_wei": "0",
         "wq_unallocated_eth": "0.000000",
-        "share_rate_wei_per_share": "1253294732769912519",
-        "share_rate_eth": "1.253294",
-        "request_id_delta": 1157,
+        "share_rate_wei_per_share": "1253373985312944500",
+        "share_rate_eth": "1.253373",
+        "request_id_delta": 1179,
         "request_count_consistent": true,
-        "instant_coverage_ratio": "0.006575",
-        "instant_coverage_pct": "0.6575",
+        "instant_coverage_ratio": "0.101598",
+        "instant_coverage_pct": "10.1598",
         "instant_coverage_state": "partial_buffer"
       },
-      "head_block_number": 26742074
+      "head_block_number": 26744449
     }
   },
   "history": [
@@ -3869,6 +3870,183 @@
         "latency_ms": 687,
         "block_timestamp_unix": 1798621115,
         "head_block_number": 26742074
+      }
+    },
+    {
+      "as_of_utc": "2026-12-30T16:55:47Z",
+      "collected_at_utc": "2026-12-30T16:56:13Z",
+      "block_number": 26744447,
+      "block_hex": "0x198167f",
+      "block_timestamp_unix": 1798649747,
+      "head_block_delta": 0,
+      "rpc_agreement": "agree",
+      "rpc_divergence": false,
+      "rpc_divergent_fields": [],
+      "alert_level": "BUNKER_OR_PAUSED",
+      "alert_reasons": [
+        "csm_0x01_paused",
+        "csm_0x02_paused"
+      ],
+      "metrics": {
+        "total_pooled_ether_wei": "9634830817584814364188164",
+        "total_shares_wei": "7687115681740573056584595",
+        "buffered_ether_wei": "16241329224777717505110",
+        "current_stake_limit_wei": "150000000000000000000000",
+        "is_staking_paused": false,
+        "is_staking_limit_set": true,
+        "max_stake_limit_wei": "150000000000000000000000",
+        "max_stake_limit_growth_blocks": 6400,
+        "is_staking_stopped": false,
+        "is_withdrawal_queue_paused": false,
+        "is_bunker_mode_active": false,
+        "bunker_mode_since_raw": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "bunker_mode_since_utc": null,
+        "last_request_id": 145477,
+        "last_finalized_request_id": 144298,
+        "unfinalized_request_number": 1179,
+        "unfinalized_steth_wei": "247676551016016035180618",
+        "locked_ether_in_queue_wei": "23435365687050897161415",
+        "wq_eth_balance_wei": "23435365687050897161415",
+        "withdrawal_vault_balance_wei": "8916293388530000000000",
+        "el_rewards_vault_balance_wei": "6018196415144197144",
+        "csm_0x01": {
+          "node_operators_count": 653,
+          "total_exited_validators": 3889,
+          "total_deposited_validators": 27872,
+          "active_validators": 23983,
+          "depositable_validators_count": 0,
+          "nonce": 8151,
+          "is_paused": true,
+          "topup_queue": {
+            "enabled": false,
+            "limit": 0,
+            "length": 0,
+            "head": 0
+          },
+          "deposit_queue_priorities": {
+            "0": {
+              "head": 162,
+              "tail": 162,
+              "pending_batches": 0
+            },
+            "1": {
+              "head": 6,
+              "tail": 6,
+              "pending_batches": 0
+            },
+            "2": {
+              "head": 0,
+              "tail": 0,
+              "pending_batches": 0
+            },
+            "3": {
+              "head": 0,
+              "tail": 0,
+              "pending_batches": 0
+            },
+            "4": {
+              "head": 0,
+              "tail": 0,
+              "pending_batches": 0
+            },
+            "5": {
+              "head": 1389,
+              "tail": 1389,
+              "pending_batches": 0
+            }
+          },
+          "pending_queue_batches_total": 0
+        },
+        "csm_0x02": {
+          "node_operators_count": 35,
+          "total_exited_validators": 0,
+          "total_deposited_validators": 37,
+          "active_validators": 37,
+          "depositable_validators_count": 0,
+          "nonce": 165,
+          "is_paused": true,
+          "topup_queue": {
+            "enabled": true,
+            "limit": 32,
+            "length": 32,
+            "head": 5
+          },
+          "deposit_queue_priorities": {
+            "0": {
+              "head": 0,
+              "tail": 0,
+              "pending_batches": 0
+            },
+            "1": {
+              "head": 0,
+              "tail": 0,
+              "pending_batches": 0
+            },
+            "2": {
+              "head": 0,
+              "tail": 0,
+              "pending_batches": 0
+            },
+            "3": {
+              "head": 0,
+              "tail": 0,
+              "pending_batches": 0
+            },
+            "4": {
+              "head": 0,
+              "tail": 0,
+              "pending_batches": 0
+            },
+            "5": {
+              "head": 14,
+              "tail": 43,
+              "pending_batches": 29
+            }
+          },
+          "pending_queue_batches_total": 29
+        },
+        "total_pooled_ether_eth": "9634830.817584",
+        "buffered_ether_eth": "16241.329224",
+        "withdrawal_vault_balance_eth": "8916.293388",
+        "el_rewards_vault_balance_eth": "6.018196",
+        "current_stake_limit_eth": "150000.000000",
+        "max_stake_limit_eth": "150000.000000",
+        "instant_available_eth_wei": "25163640809722861702254",
+        "instant_available_eth": "25163.640809",
+        "unfinalized_steth_eth": "247676.551016",
+        "shortfall_eth_wei": "222512910206293173478364",
+        "shortfall_eth": "222512.910206",
+        "locked_ether_in_queue_eth": "23435.365687",
+        "wq_eth_balance_eth": "23435.365687",
+        "wq_unallocated_eth_wei": "0",
+        "wq_unallocated_eth": "0.000000",
+        "share_rate_wei_per_share": "1253373985312944500",
+        "share_rate_eth": "1.253373",
+        "request_id_delta": 1179,
+        "request_count_consistent": true,
+        "instant_coverage_ratio": "0.101598",
+        "instant_coverage_pct": "10.1598",
+        "instant_coverage_state": "partial_buffer"
+      },
+      "rpc_a": {
+        "id": "publicnode",
+        "name": "PublicNode",
+        "url": "https://ethereum-rpc.publicnode.com",
+        "ok": true,
+        "error": null,
+        "latency_ms": 112,
+        "block_timestamp_unix": 1798649747,
+        "head_block_number": 26744449
+      },
+      "rpc_b": {
+        "id": "drpc",
+        "name": "dRPC",
+        "url": "https://eth.drpc.org",
+        "ok": true,
+        "error": null,
+        "latency_ms": 398,
+        "block_timestamp_unix": 1798649747,
+        "head_block_number": 26744449
       }
     }
   ]
